@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Giftspur — Einfach Erklärt</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #2D5A27; --green-mid: #3d7a35; --green-light: #7ab870;
+    --green-pale: #e8f5e5; --green-ultra: #f4faf3; --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a; --white: #ffffff;
+    --border: #d8ebd5; --shadow: rgba(45, 90, 39, 0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', serif; background: var(--white); color: var(--text-primary); line-height: 1.6; }
+  
+  nav { position: sticky; top: 0; z-index: 100; background: white; border-bottom: 1px solid var(--border); padding: 1rem 2rem; }
+  .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--green-dark); font-size: 1.5rem; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+
+  .hero { background: var(--green-ultra); padding: 4rem 2rem; text-align: center; border-bottom: 1px solid var(--border); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--green-dark); margin-bottom: 1rem; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: -2rem auto 3rem; padding: 0 2rem; }
+  .station-card { border: 2px solid var(--border); border-radius: 12px; background: white; padding: 2rem; text-align: center; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px var(--shadow); }
+  .station-card:hover, .station-card.active { border-color: var(--green-dark); background: var(--green-ultra); }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 0.5rem; }
+
+  .station-content { display: none; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  .station-content.visible { display: block; }
+
+  .info-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: start; margin-bottom: 3rem; }
+  .info-text-side h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--green-dark); margin-bottom: 1.5rem; }
+  .info-text-side h3 { color: var(--green-mid); margin: 1.5rem 0 0.5rem; }
+  .info-text-side p { margin-bottom: 1rem; color: var(--text-secondary); }
+
+  .cite-link { color: var(--green-mid); text-decoration: none; font-weight: 600; cursor: pointer; border-bottom: 1px dotted var(--green-mid); }
+  .cite-link:hover { background: var(--green-pale); color: var(--green-dark); }
+
+  .image-side { width: 100%; }
+  .image-side img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 0.5rem; box-shadow: 0 8px 20px rgba(0,0,0,0.1); display: block; background: #eee; }
+  .img-link { font-size: 0.8rem; color: var(--green-mid); word-break: break-all; display: block; margin-bottom: 1.5rem; text-decoration: none; }
+
+  .quiz-container { background: var(--green-ultra); border-radius: 15px; padding: 2.5rem; border: 1px solid var(--border); margin-top: 2rem; }
+  .quiz-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-weight: 600; color: var(--green-dark); }
+  .quiz-q { font-size: 1.3rem; font-family: 'Playfair Display', serif; margin-bottom: 2rem; color: var(--text-primary); }
+  .quiz-options { display: grid; gap: 10px; }
+  .quiz-btn { background: white; border: 1px solid var(--border); padding: 1rem; border-radius: 8px; cursor: pointer; transition: 0.2s; text-align: left; font-size: 1rem; }
+  .quiz-btn:hover:not(.disabled) { background: var(--green-pale); border-color: var(--green-mid); }
+  .quiz-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+  .quiz-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+  .quiz-btn.disabled { cursor: default; }
+
+  .footer-section { background: var(--green-ultra); border-top: 1px solid var(--border); padding: 3rem 2rem; margin-top: 4rem; }
+  .footer-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-box h4 { font-family: 'Playfair Display', serif; color: var(--green-dark); margin-bottom: 1rem; }
+  .footer-box p, .footer-box li { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
+  .footer-box ul { list-style: none; }
+  .ai-badge { display: inline-block; background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Die Giftspur</div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="toggleStation('koerper')">Körper</a></li>
+      <li><a href="#" onclick="toggleStation('umwelt')">Umwelt</a></li>
+      <li><a href="#" onclick="toggleStation('hilfe')">Hilfe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Die Giftspur</h1>
+  <p>Was Rauchen mit uns und unserer Welt macht – einfach erklärt.</p>
+</header>
+
+<div class="cards-grid">
+  <div class="station-card" id="card-koerper" onclick="toggleStation('koerper')">
+    <div class="card-title">Körper</div>
+    <p>Was im Kopf und in der Lunge passiert.</p>
+  </div>
+  <div class="station-card" id="card-umwelt" onclick="toggleStation('umwelt')">
+    <div class="card-title">Umwelt</div>
+    <p>Warum Kippen der Natur schaden.</p>
+  </div>
+  <div class="station-card" id="card-hilfe" onclick="toggleStation('hilfe')">
+    <div class="card-title">Hilfe</div>
+    <p>Tipps für den Weg zum Nichtraucher.</p>
+  </div>
+</div>
+
+<div class="station-content" id="station-koerper">
+  <div class="info-layout">
+    <div class="info-text-side">
+      <h2>Was passiert im Körper?</h2>
+      <h3>Nikotin und das Gehirn</h3>
+      <p>Wenn man an einer Zigarette zieht, rast das Nikotin in weniger als 10 Sekunden direkt in das Gehirn <a href="https://www.dkfz.de/de/tabakkontrolle/index.html" target="_blank" class="cite-link">[DKFZ]</a>. Dort aktiviert es das Belohnungszentrum. Das Gehirn schüttet den Botenstoff Dopamin aus, was ein kurzes Gefühl von Entspannung oder Glück erzeugt. Doch das Gehirn gewöhnt sich schnell daran: Man braucht immer mehr Zigaretten, um dieses Gefühl wieder zu erleben. Ohne Zigarette wird man dann schnell nervös oder schlecht gelaunt.</p>
+      <p>Mit der Zeit verändert das Nikotin sogar die Struktur des Gehirns. Es entstehen mehr Empfänger (Rezeptoren) für das Nikotin, was die Sucht immer stärker macht. Das ist der Grund, warum es so schwer ist, wieder aufzuhören – das Gehirn schreit förmlich nach dem nächsten Kick <a href="https://www.rauchfrei-info.de" target="_blank" class="cite-link">[BZgA]</a>.</p>
+      <h3>Lunge und Herz</h3>
+      <p>Rauchen ist der Hauptgrund für schwere Lungenkrankheiten wie COPD <a href="https://www.who.int/news-room/fact-sheets/detail/tobacco" target="_blank" class="cite-link">[WHO]</a>. Im Rauch stecken über 7.000 Stoffe, viele davon sind extrem giftig oder krebserregend. Diese Stoffe legen die kleinen Flimmerhärchen in der Lunge lahm. Normalerweise putzen diese Härchen die Lunge sauber – sind sie gelähmt, bleibt der ganze Dreck und Schleim in der Lunge stecken. Das führt zum typischen Raucherhusten.</p>
+      <p>Auch das Herz leidet massiv. Der Tabakrauch enthält Kohlenmonoxid, ein Gas, das den Platz für Sauerstoff im Blut besetzt <a href="https://www.dkfz.de/de/tabakkontrolle/index.html" target="_blank" class="cite-link">[DKFZ]</a>. Das Herz muss viel schneller schlagen, um den Körper trotzdem mit genug Energie zu versorgen. Gleichzeitig werden die Adern enger und verkalken. Das Risiko für einen Herzinfarkt oder einen Schlaganfall steigt dadurch enorm an.</p>
+    </div>
+    <div class="image-side">
+      <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800" alt="Lunge Anatomie">
+      <a class="img-link" href="https://unsplash.com/de/fotos/ein-nahaufnahme-eines-blattes-mit-einem-skelett-darauf-r_p_pS49L9c" target="_blank">Quelle: Unsplash / Robina Weermeijer</a>
+    </div>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-header"><span>Frage <span id="q-num-koerper">1</span>/15</span></div>
+    <p id="q-text-koerper" class="quiz-q"></p>
+    <div id="q-options-koerper" class="quiz-options"></div>
+  </div>
+</div>
+
+<div class="station-content" id="station-umwelt">
+  <div class="info-layout">
+    <div class="info-text-side">
+      <h2>Gefahr für die Natur</h2>
+      <h3>Giftige Kippen im Wasser</h3>
+      <p>Zigarettenfilter sehen aus wie Watte, sind aber aus Plastik (Celluloseacetat). Es dauert bis zu 15 Jahre, bis ein einziger Filter in der Natur zerfällt <a href="https://www.nabu.de/umwelt-und-ressourcen/abfall-und-recycling/26330.html" target="_blank" class="cite-link">[NABU]</a>. In dieser Zeit wird er zu Mikroplastik, das von Tieren gefressen wird. Doch das größte Problem ist das Gift im Filter: Dort sammeln sich Stoffe wie Arsen, Blei und Kupfer, die beim Rauchen hängen bleiben.</p>
+      <p>Wenn es regnet, werden diese Gifte aus der weggeworfenen Kippe direkt in den Boden oder den Gully gespült. Laut dem Naturschutzbund Deutschland (NABU) kann eine einzige Kippe bis zu 1.000 Liter Wasser für kleine Wassertiere vergiften <a href="https://www.nabu.de/umwelt-und-ressourcen/abfall-und-recycling/26330.html" target="_blank" class="cite-link">[NABU]</a>. Fische und Pflanzen in unseren Seen und Flüssen leiden direkt unter diesem unsichtbaren Müll.</p>
+      <h3>Abholzung und Boden</h3>
+      <p>Für Tabak werden weltweit riesige Waldflächen abgeholzt. Die Tabakblätter müssen nach der Ernte getrocknet werden, und dafür wird oft riesige Mengen Holz verbrannt <a href="https://www.who.int/news-room/fact-sheets/detail/tobacco" target="_blank" class="cite-link">[WHO]</a>. Man sagt, dass für etwa 300 Zigaretten ein ganzer Baum sterben muss. Das zerstört den Lebensraum für viele Tiere und schadet dem Klima, da Bäume wichtig für saubere Luft sind.</p>
+      <p>Zudem braucht die Tabakpflanze extrem viele Nährstoffe aus der Erde. Die Felder werden dadurch schnell unfruchtbar. Damit trotzdem genug wächst, nutzen die Bauern viele starke Spritzmittel (Pestizide) <a href="https://www.who.int/news-room/fact-sheets/detail/tobacco" target="_blank" class="cite-link">[WHO]</a>. Diese Chemikalien vergiften nicht nur die Insekten und Vögel auf den Feldern, sondern sickern auch tief in das Grundwasser ein, das wir später trinken.</p>
+    </div>
+    <div class="image-side">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=800" alt="Wald und Bäume">
+      <a class="img-link" href="https://unsplash.com/de/fotos/sonnenlicht-das-durch-grune-baume-fallt-f_SbeZ_m024" target="_blank">Quelle: Unsplash / Sebastian Unrau</a>
+    </div>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-header"><span>Frage <span id="q-num-umwelt">1</span>/15</span></div>
+    <p id="q-text-umwelt" class="quiz-q"></p>
+    <div id="q-options-umwelt" class="quiz-options"></div>
+  </div>
+</div>
+
+<div class="station-content" id="station-hilfe">
+  <div class="info-layout">
+    <div class="info-text-side">
+      <h2>Der Weg zum Nichtraucher</h2>
+      <h3>Die 4-A-Regel gegen Sucht</h3>
+      <p>Wenn man aufhört, kommen oft kurze Momente, in denen man unbedingt eine rauchen will. Diese Suchtattacken dauern meistens nur ein paar Minuten <a href="https://www.rauchfrei-info.de" target="_blank" class="cite-link">[BZgA]</a>. Um diese Zeit zu überstehen, hilft die 4-A-Regel der Bundeszentrale für gesundheitliche Aufklärung (BZgA): Aufschieben (kurz warten und tief atmen), Ausweichen (Situationen meiden, in denen man immer geraucht hat), Abhauen (den Ort verlassen) und Ablenken (etwas anderes tun, z.B. Wasser trinken oder ein Kaugummi kauen) <a href="https://www.rauchfrei-info.de" target="_blank" class="cite-link">[BZgA]</a>.</p>
+      <p>Diese Strategie hilft dabei, den Kopf auszutricksen. Je öfter man eine solche Attacke ohne Zigarette übersteht, desto schwächer wird der Drang. Das Selbstvertrauen wächst mit jedem rauchfreien Tag, und man lernt, dass man auch ohne Tabak Stress bewältigen oder Spaß haben kann.</p>
+      <h3>Schnelle Hilfe für den Körper</h3>
+      <p>Der Körper fängt sofort an, sich zu reparieren, wenn man aufhört. Schon nach 20 Minuten sinken Puls und Blutdruck wieder auf normale Werte <a href="https://www.rauchfrei-info.de" target="_blank" class="cite-link">[BZgA]</a>. Nach nur 12 Stunden ist das giftige Kohlenmonoxid aus dem Blut fast verschwunden, und die Organe bekommen wieder viel mehr Sauerstoff. Man fühlt sich schnell fitter und weniger kurzatmig beim Treppensteigen.</p>
+      <p>Nach einem Jahr ohne Rauch ist das Risiko für schwere Herzkrankheiten bereits nur noch halb so hoch wie bei einem Raucher <a href="https://www.dkfz.de/de/tabakkontrolle/index.html" target="_blank" class="cite-link">[DKFZ]</a>. Neben der Gesundheit freut sich auch der Geldbeutel: Wer eine Packung am Tag raucht, spart im Jahr über 2.500 Euro. Dieses Geld kann man für schöne Dinge wie Urlaub oder Hobbys nutzen, die dem Körper wirklich gut tun.</p>
+    </div>
+    <div class="image-side">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=800" alt="Yoga und Entspannung">
+      <a class="img-link" href="https://unsplash.com/de/fotos/frau-im-yoga-lotussitz-z81_S_2S_H4" target="_blank">Quelle: Unsplash / Dane Wetton</a>
+    </div>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-header"><span>Frage <span id="q-num-hilfe">1</span>/15</span></div>
+    <p id="q-text-hilfe" class="quiz-q"></p>
+    <div id="q-options-hilfe" class="quiz-options"></div>
+  </div>
+</div>
+
+<footer class="footer-section">
+  <div class="footer-container">
+    <div class="footer-box">
+      <h4>Impressum</h4>
+      <p>Ersteller: Eric C. Welle & Paul B. Lehmann</p>
+      <p>Leonardo Da Vinci Campus Nauen</p>
+      <p>PBL — Facharbeit 2026</p>
+      <span class="ai-badge">KI-unterstütztes Projekt</span>
+    </div>
+    <div class="footer-box">
+      <h4>Quellen</h4>
+      <ul>
+        <li>• <a href="https://www.dkfz.de" target="_blank">DKFZ</a></li>
+        <li>• <a href="https://www.who.int" target="_blank">WHO</a></li>
+        <li>• <a href="https://www.nabu.de" target="_blank">NABU</a></li>
+        <li>• <a href="https://www.rauchfrei-info.de" target="_blank">BZgA</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Quiz-Logik wie gehabt
+const quizData = {
+  koerper: [
+    {q: "Wie schnell erreicht Nikotin das Gehirn?", a: ["Unter 10 Sekunden", "Nach 5 Minuten", "Nach einer Stunde"], c: 0},
+    {q: "Welcher Stoff im Gehirn sorgt für das Glücksgefühl?", a: ["Adrenalin", "Dopamin", "Insulin"], c: 1},
+    {q: "Was passiert mit den Flimmerhärchen in der Lunge?", a: ["Sie wachsen schneller", "Sie werden gelähmt", "Sie werden stärker"], c: 1},
+    {q: "Welches Gas im Rauch besetzt den Platz für Sauerstoff?", a: ["Stickstoff", "Helium", "Kohlenmonoxid"], c: 2},
+    {q: "Was ist COPD?", a: ["Ein Sportverein", "Eine schwere Lungenkrankheit", "Ein Vitamin"], c: 1},
+    {q: "Warum rauchen viele Menschen immer mehr?", a: ["Gewöhnung", "Gesundheit", "Preis"], c: 0},
+    {q: "Wie viele chemische Stoffe stecken in Rauch?", a: ["Über 7.000", "Zirka 100", "Genau 50"], c: 0},
+    {q: "Was passiert mit Blutgefäßen?", a: ["Werden weiter", "Verkalken/Enger", "Nichts"], c: 1},
+    {q: "Welches Organ schlägt schneller?", a: ["Niere", "Herz", "Leber"], c: 1},
+    {q: "Grund für Raucherhusten?", a: ["Sport", "Schleim", "Wind"], c: 1},
+    {q: "Nikotinwirkung?", a: ["Beruhigend & Anregend", "Gar nicht", "Nur Schlaf"], c: 0},
+    {q: "Was ist krebserregend?", a: ["Zellschädigend", "Nährstoff", "Duft"], c: 0},
+    {q: "Suchtursache?", a: ["Nikotin", "Papier", "Feuer"], c: 0},
+    {q: "Sauerstoffmangel im Blut?", a: ["Mehr Energie", "Schneller müde", "Nichts"], c: 1},
+    {q: "Schlaganfall-Risiko?", a: ["Ja", "Nein", "Nur Senioren"], c: 0}
+  ],
+  umwelt: [
+    {q: "Zerfallsdauer Filter?", a: ["2 Wochen", "Bis 15 Jahre", "Nie"], c: 1},
+    {q: "Filtermaterial?", a: ["Baumwolle", "Plastik", "Papier"], c: 1},
+    {q: "Vergiftetes Wasser pro Kippe?", a: ["10L", "1.000L", "1L"], c: 1},
+    {q: "Filter in Natur?", a: ["Dünger", "Mikroplastik", "Luft"], c: 1},
+    {q: "Gift im Filter?", a: ["Zucker", "Arsen/Blei", "Vitamine"], c: 1},
+    {q: "Warum Waldrodung?", a: ["Anbau/Trocknen", "Parkplätze", "Spaß"], c: 0},
+    {q: "Baum pro Zigaretten?", a: ["Zirka 300", "1 Mio", "10"], c: 0},
+    {q: "Pestizid-Folge?", a: ["Düngung", "Grundwasser-Gift", "Bienen-Hilfe"], c: 1},
+    {q: "Kippen in Stadt?", a: ["Müll", "Gully", "Wald"], c: 1},
+    {q: "Tier frisst Filter?", a: ["Wächst", "Krank/Tod", "Nichts"], c: 1},
+    {q: "Boden-Folge?", a: ["Nährstoffentzug", "Zu nass", "Nichts"], c: 0},
+    {q: "Wer warnt?", a: ["ADAC", "NABU", "FIFA"], c: 1},
+    {q: "Umwelt-Zigaretten?", a: ["Ja", "Nein", "Nur ohne Filter"], c: 1},
+    {q: "Filterfunktion?", a: ["Luftschmutz", "Tabakgifte", "Nichts"], c: 1},
+    {q: "Bio-Abfall?", a: ["Ja", "Nein (Plastik)", "Sommer"], c: 1}
+  ],
+  hilfe: [
+    {q: "Erstes 'A'?", a: ["Aufschieben", "Anfangen", "Aufgeben"], c: 0},
+    {q: "Dauer Suchtattacke?", a: ["Tag", "Minuten", "Sekunde"], c: 1},
+    {q: "Puls sinkt wann?", a: ["20 Min", "Woche", "Jahr"], c: 0},
+    {q: "Ablenken heißt?", a: ["Anderes tun", "An Tabak denken", "Schlafen"], c: 0},
+    {q: "Ersparnis pro Jahr?", a: ["100€", "2.500€+", "Nichts"], c: 1},
+    {q: "Nach 12 Stunden?", a: ["Weiße Zähne", "Mehr Sauerstoff", "Geheilt"], c: 1},
+    {q: "Sport-Hilfe?", a: ["Stressabbau", "Schadet", "Profi"], c: 0},
+    {q: "Welche Behörde?", a: ["Polizei", "BZgA", "Amt"], c: 1},
+    {q: "Trigger?", a: ["Auslöser", "Medizin", "Feuer"], c: 0},
+    {q: "Geschmack nach Stopp?", a: ["Schlechter", "Besser", "Nichts"], c: 1},
+    {q: "Ausweichen?", a: ["Situation meiden", "Laufen", "Lügen"], c: 0},
+    {q: "Herz-Risiko halbiert?", a: ["2 Tage", "1 Jahr", "50 Jahre"], c: 1},
+    {q: "E-Zigaretten?", a: ["Ja", "Andere Risiken", "Kinder"], c: 1},
+    {q: "Tief Atmen?", a: ["Beruhigt", "Müde", "Gratis"], c: 0},
+    {q: "Alter egal?", a: ["Nur jung", "Immer", "Nur krank"], c: 1}
+  ]
+};
+
+let currentScores = { koerper: 0, umwelt: 0, hilfe: 0 };
+let currentIndices = { koerper: 0, umwelt: 0, hilfe: 0 };
+
+function toggleStation(id) {
+  document.querySelectorAll('.station-content').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.station-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('station-' + id).classList.add('visible');
+  document.getElementById('card-' + id).classList.add('active');
+  renderQuestion(id);
+}
+
+function renderQuestion(id) {
+  const index = currentIndices[id];
+  if (index >= 15) {
+    document.getElementById(`q-text-${id}`).innerText = `Fertig! Ergebnis: ${currentScores[id]}/15`;
+    document.getElementById(`q-options-${id}`).innerHTML = `<button class="quiz-btn" onclick="resetQuiz('${id}')">Neustarten</button>`;
+    return;
+  }
+  const data = quizData[id][index];
+  document.getElementById(`q-num-${id}`).innerText = index + 1;
+  document.getElementById(`q-text-${id}`).innerText = data.q;
+  const optCont = document.getElementById(`q-options-${id}`);
+  optCont.innerHTML = "";
+  data.a.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-btn';
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(id, idx, data.c);
+    optCont.appendChild(btn);
+  });
+}
+
+function checkAnswer(id, sel, corr) {
+  const btns = document.getElementById(`q-options-${id}`).querySelectorAll('.quiz-btn');
+  btns.forEach(b => b.classList.add('disabled'));
+  if (sel === corr) { btns[sel].classList.add('correct'); currentScores[id]++; }
+  else { btns[sel].classList.add('wrong'); btns[corr].classList.add('correct'); }
+  setTimeout(() => { currentIndices[id]++; renderQuestion(id); }, 1500);
+}
+
+function resetQuiz(id) {
+  currentIndices[id] = 0; currentScores[id] = 0; renderQuestion(id);
+}
+
+toggleStation('koerper');
+</script>
+</body>
+</html>
